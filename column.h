@@ -48,6 +48,17 @@ int main()
             tmp = tmp->succ;
         }
     }
+    
+//Column structure
+typedef struct
+{
+    char name[MAX_COL_NAME_LEN];
+    char data[MAX_ROWS][MAX_CELL_LEN];
+    int num_rows;
+}COLUMN;
+
+COLUMN *create_column(char *title);
+void filling(char *title);
 
     return 0;
 }
