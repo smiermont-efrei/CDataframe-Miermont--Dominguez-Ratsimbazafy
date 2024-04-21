@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include "functions.h"
+#include "column.h"
 
 #define MAX_ROWS 1000
 #define MAX_COLS 10
