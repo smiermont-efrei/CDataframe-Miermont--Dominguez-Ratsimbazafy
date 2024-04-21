@@ -1,0 +1,50 @@
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include "functions.h"
+
+#define MAX_ROWS 1000
+#define MAX_COLS 10
+#define MAX_COL_NAME_LEN 50
+#define MAX_CELL_LEN 100
+#define REALOC_SIZE 256
+
+
+struct node
+{
+    int value;
+    struct node *succ;
+};
+
+/*-Definition of type NODE*/
+typedef struct node NODE;
+
+/*-Definition of type LIST-*/
+typedef NODE* LIST;
+
+/*-Creation of a list and filling it*/
+int main()
+{
+    LIST L = NULL;
+    NODE *new, *tmp;
+    int N;
+    scanf("%d", &N);
+    for (int i = 0; i < N; i++)
+    {
+        new = (NODE*) malloc(sizeof(NODE));
+        new->value = i*10-2;    //filling
+        new->succ = NULL;
+        if (L == NULL)
+        {
+            L = new;
+            tmp = L;
+        }
+        else
+        {
+            tmp->succ = new ;
+            tmp = tmp->succ;
+        }
+    }
+
+    return 0;
+}
