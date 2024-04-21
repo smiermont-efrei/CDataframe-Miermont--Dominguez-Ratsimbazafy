@@ -1,13 +1,12 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include "functions.h"
+#include "column.h"
 
 #define MAX_ROWS 1000
 #define MAX_COLS 10
 #define MAX_COL_NAME_LEN 50
 #define MAX_CELL_LEN 100
-#define REALOC_SIZE 256
 
 //Column structure
 typedef struct
@@ -23,6 +22,28 @@ typedef struct {
     COLUMN columns[MAX_COLS];
     int num_cols;
 } DataFrame;
+
+void add_column(DataFrame *df, const char *col_name);
+void delete_column(DataFrame *df, const char *col_name);
+void add_value_to_column(DataFrame *df, const char *col_name, const char *value);
+void replace_value(DataFrame *df, int row_nb, const char *col_name);
+void rename_column(DataFrame *df, const char *col_name, const char *col_new);
+
+DataFrame create_dataframe(int max_col, int col_nb);
+void display_column_names(DataFrame *df);
+void display_cdataframe_all(DataFrame *df);
+void display_cdataframe_limit(DataFrame *df, int row_first, int row_last);
+void display_cdataframe_limit(DataFrame *df, char *col_first, char *col_last);
+
+int display_row_nb(DataFrame *df);
+int display_col_nb(DataFrame *df);
+int display_occurences(DataFrame *df, int x);
+int display_equal_or_greater(DataFrame *df, int x);
+int display_equal_or_less(DataFrame *df, int x);
+
+void add_values_row(DataFrame *df, int* values);
+void delete_row(DataFrame *df, int row_nb);
+int search_value(DataFrame *df, int value);
 
 
 // Function to add a column into the DataFrame
