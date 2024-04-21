@@ -9,7 +9,7 @@
 #define MAX_CELL_LEN 100
 #define REALOC_SIZE 256
 
-
+// creation of an empty column
 struct node
 {
     int value;
