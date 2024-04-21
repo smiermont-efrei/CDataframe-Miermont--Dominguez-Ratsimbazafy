@@ -9,42 +9,18 @@
 #define MAX_CELL_LEN 100
 #define REALOC_SIZE 256
 
-// creation of an empty column
-struct node
-{
-    int value;
-    struct node *succ;
-};
-
-/*-Definition of type NODE*/
-typedef struct node NODE;
-
-/*-Definition of type LIST-*/
-typedef NODE* LIST;
-
-/*-Creation of a list and filling it*/
-int main()
-{
-    LIST L = NULL;
-    NODE *new, *tmp;
-    int N;
-    scanf("%d", &N);
-    for (int i = 0; i < N; i++)
-    {
-        new = (NODE*) malloc(sizeof(NODE));
-        new->value = i*10-2;    //filling
-        new->succ = NULL;
-        if (L == NULL)
-        {
-            L = new;
-            tmp = L;
-        }
-        else
-        {
-            tmp->succ = new ;
-            tmp = tmp->succ;
-        }
+//ouvrir fichier csv
+int maint (){
+    FILE *file = fopen("/Users/maxence/CLionProjects/CDataframe/titanic.csv", "r");
+    if (file == NULL) {
+        printf("Impossible d'ouvrir le fichier.\n");
+        return 1;
     }
+    // Lire et traiter les données du fichier CSV ici
 
+    fclose(file);
     return 0;
 }
+
+
+
